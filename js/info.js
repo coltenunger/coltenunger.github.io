@@ -13,14 +13,18 @@ async function init() {
       second: "2-digit",
       timeZoneName: "short",
     });
-    
-    document.getElementById("clock").textContent = formatted.replace(/(\d{1,2}), /, "$1 ");
+
+    document.getElementById("clock").textContent = formatted.replace(
+      /(\d{1,2}), /,
+      "$1 ",
+    );
   }
 
   updateClock();
   setInterval(updateClock, 1000);
 
-  document.getElementById("copyright").textContent = `[Copyright] ${new Date().getFullYear()} Colten Wade`;
+  document.getElementById("copyright").textContent =
+    `[Copyright] ${new Date().getFullYear()} Colten Wade`;
 }
 
 document.addEventListener("DOMContentLoaded", init);

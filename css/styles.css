@@ -45,6 +45,21 @@ button {
   cursor: pointer;
 }
 
+/* ROTATE OVERLAY */
+#rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: #f5f3ed33;
+  z-index: var(--z-top);
+}
+
 /* LINKS */
 .plain-link {
   text-decoration: none;
@@ -279,7 +294,7 @@ button {
 }
 
 .bio {
-  width: 12rem;
+  max-width: 12rem;
 }
 
 /* PROJECT DETAIL PAGE */
@@ -379,14 +394,43 @@ button {
   width: 12rem;
 }
 
+/* MOBILE [LANDSCAPE] ROTATE OVERLAY */
+@media (max-width: 1024px) and (orientation: landscape) and (pointer: coarse) {
+  #rotate-overlay {
+    display: flex;
+  }
+}
+
 /* SMALLER DESKTOP */
 @media (max-width: 1320px) {
 }
 
 /* TABLET */
 @media (max-width: 1024px) {
+  .nav-toggle::before,
+  .nav-toggle::after {
+    display: none;
+  }
 }
 
 /* MOBILE */
 @media (max-width: 768px) {
+  #clock {
+    display: none;
+  }
+
+  .flower-container {
+    display: none;
+  }
+
+  #copyright {
+    display: none;
+  }
+
+  .info-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
 }
