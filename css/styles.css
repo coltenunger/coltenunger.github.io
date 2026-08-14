@@ -10,7 +10,7 @@
 
 :root {
   --default-font-size: 0.75rem;
-  --padding: 1rem;
+  --global-padding: 1rem;
   --opacity-slow: opacity 0.5s ease-in-out;
   --opacity-fast: opacity 0.3s ease-in-out;
   --dimmed: 0.15;
@@ -144,7 +144,7 @@ button {
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: var(--padding);
+  padding: var(--global-padding);
 
   z-index: var(--z-ui);
   color: #fff;
@@ -205,7 +205,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: var(--padding);
+  padding: var(--global-padding);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -239,6 +239,14 @@ button {
   z-index: var(--z-content);
 }
 
+.project-preview {
+  pointer-events: none;
+}
+
+.project-preview a {
+  pointer-events: auto;
+}
+
 #preview-container img {
   position: absolute;
   top: 0;
@@ -256,7 +264,7 @@ button {
 
 .coming-soon {
   cursor: default;
-  pointer-events: none;
+  /* pointer-events: none; */
 }
 
 .flower-container {
@@ -274,7 +282,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: var(--padding);
+  padding: var(--global-padding);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -363,7 +371,7 @@ button {
   justify-content: space-between;
   align-items: flex-end;
   gap: 2rem;
-  padding: var(--padding);
+  padding: var(--global-padding);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -432,5 +440,9 @@ button {
     justify-content: space-between;
     align-items: flex-end;
     gap: 1rem;
+  }
+
+  #sakura-container {
+    display: none;
   }
 }

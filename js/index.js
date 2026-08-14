@@ -4,10 +4,14 @@ async function renderProjects() {
   const previewContainer = document.getElementById("preview-container");
 
   projects.forEach((project) => {
+    // ----------------------------------------
+    // COMING SOON PROJECT
+    // ----------------------------------------
     if (!project.photoCount) {
-      // no photos yet — render plain text instead of a link
       const div = document.createElement("div");
+
       div.classList.add("project-link", "coming-soon");
+      div.dataset.slug = project.slug;
 
       div.innerHTML = `
         <span class="project-name">${project.name}</span>
@@ -16,10 +20,16 @@ async function renderProjects() {
       `;
 
       footer.appendChild(div);
+
+      // No preview is created for coming-soon projects.
       return;
     }
 
+    // ----------------------------------------
+    // PROJECT FOOTER LINK
+    // ----------------------------------------
     const link = document.createElement("a");
+
     link.href = project.url;
     link.classList.add("project-link", "plain-link");
     link.dataset.slug = project.slug;
@@ -32,12 +42,28 @@ async function renderProjects() {
 
     footer.appendChild(link);
 
-    // pre-load the preview image, stacked and hidden by default
+    // ----------------------------------------
+    // PROJECT PREVIEW
+    // ----------------------------------------
+    const preview = document.createElement("div");
+
+    preview.classList.add("project-preview");
+    preview.dataset.slug = project.slug;
+
+    const previewLink = document.createElement("a");
+
+    previewLink.href = project.url;
+    previewLink.classList.add("plain-link");
+
     const img = document.createElement("img");
+
     img.id = `preview-${project.slug}`;
     img.src = project.preview;
     img.alt = project.name;
-    previewContainer.appendChild(img);
+
+    previewLink.appendChild(img);
+    preview.appendChild(previewLink);
+    previewContainer.appendChild(preview);
   });
 }
 
@@ -55,16 +81,23 @@ async function init() {
   let hoverCount = 0;
 
   links.forEach((link) => {
-    if (link.classList.contains("coming-soon")) return; // skip preview logic entirely if project has no photos
+    // coming-soon links are divs — not clickable, but still participate in hover/dim
 
     link.addEventListener("mouseenter", () => {
       hoverCount++;
       if (hoverCount === 1) sakura.classList.remove("visible");
 
+      // hide any active preview image
+      if (activeImg) activeImg.classList.remove("visible");
+      activeImg = null;
+
+      // only show a preview if one exists for this slug
       const img = document.getElementById(`preview-${link.dataset.slug}`);
-      if (activeImg && activeImg !== img) activeImg.classList.remove("visible");
-      img.classList.add("visible");
-      activeImg = img;
+      if (img) {
+        img.classList.add("visible");
+        activeImg = img;
+      }
+      // if no img found (coming-soon) — screen stays blank, sakura already hidden
     });
 
     link.addEventListener("mouseleave", () => {
@@ -95,7 +128,7 @@ async function init() {
     }
   });
 
-  setTimeout(() => sakura.classList.add("visible"), 400);
+  sakura.classList.add("visible");
 }
 
 document.addEventListener("DOMContentLoaded", init);
