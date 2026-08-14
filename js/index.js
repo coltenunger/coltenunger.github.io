@@ -67,6 +67,18 @@ async function renderProjects() {
   });
 }
 
+function initMobilePreviewScroll() {
+  const previewContainer = document.getElementById("preview-container");
+
+  if (!previewContainer) return;
+
+  const isMobileOrTablet = window.matchMedia("(max-width: 1024px)").matches;
+
+  if (!isMobileOrTablet) return;
+
+  previewContainer.scrollTop = 0;
+}
+
 async function init() {
   await Promise.all([
     loadComponent("components/nav-header.html", "nav-header"),
@@ -129,6 +141,8 @@ async function init() {
   });
 
   sakura.classList.add("visible");
+
+  initMobilePreviewScroll();
 }
 
 document.addEventListener("DOMContentLoaded", init);
