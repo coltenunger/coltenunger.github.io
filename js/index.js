@@ -79,6 +79,79 @@ function initMobilePreviewScroll() {
   previewContainer.scrollTop = 0;
 }
 
+function setActiveProject(slug) {
+  const links = document.querySelectorAll(".project-link");
+
+  links.forEach((link) => {
+    const isActive = link.dataset.slug === slug;
+
+    if (isActive) {
+      link.classList.remove("dimmed");
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+      link.classList.add("dimmed");
+    }
+  });
+}
+
+function initMobileProjectSelection() {
+  const previewContainer = document.getElementById("preview-container");
+
+  if (!previewContainer) return;
+
+  const isMobileOrTablet = window.matchMedia("(max-width: 1024px)").matches;
+
+  if (!isMobileOrTablet) return;
+
+  const previews = previewContainer.querySelectorAll(".project-preview");
+
+  if (!previews.length) return;
+
+  // Track intersection ratios for every preview so we can pick a single
+  // "winner" per callback, instead of reacting to each crossing separately.
+  // Calling setActiveProject multiple times in the same paint window is
+  // what was causing the outgoing link's fade-out to get skipped.
+  const ratios = new Map();
+  let currentSlug = null;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        ratios.set(entry.target.dataset.slug, entry.intersectionRatio);
+      });
+
+      let bestSlug = null;
+      let bestRatio = 0;
+
+      ratios.forEach((ratio, slug) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestSlug = slug;
+        }
+      });
+
+      // Only touch the DOM when the active project actually changes.
+      if (bestSlug && bestSlug !== currentSlug) {
+        currentSlug = bestSlug;
+        setActiveProject(bestSlug);
+      }
+    },
+    {
+      root: previewContainer,
+      threshold: [0, 0.25, 0.5, 0.75, 0.9, 1],
+    },
+  );
+
+  previews.forEach((preview) => {
+    observer.observe(preview);
+  });
+
+  // Start with the first project selected.
+  currentSlug = previews[0].dataset.slug;
+  setActiveProject(currentSlug);
+}
+
 async function init() {
   await Promise.all([
     loadComponent("components/nav-header.html", "nav-header"),
@@ -93,7 +166,8 @@ async function init() {
   let hoverCount = 0;
 
   links.forEach((link) => {
-    // coming-soon links are divs — not clickable, but still participate in hover/dim
+    // Desktop hover behavior only.
+    if (window.matchMedia("(max-width: 1024px)").matches) return;
 
     link.addEventListener("mouseenter", () => {
       hoverCount++;
@@ -125,6 +199,8 @@ async function init() {
   // dimming
   const footer = document.querySelector(".project-footer");
   footer.addEventListener("mouseover", (e) => {
+    if (window.matchMedia("(max-width: 1024px)").matches) return;
+
     const link = e.target.closest(".project-link");
     if (!link) return;
     links.forEach((l) => l.classList.add("dimmed"));
@@ -132,6 +208,8 @@ async function init() {
   });
 
   footer.addEventListener("mouseout", (e) => {
+    if (window.matchMedia("(max-width: 1024px)").matches) return;
+
     const leavingLink = e.target.closest(".project-link");
     const enteringLink = e.relatedTarget?.closest(".project-link");
 
@@ -143,6 +221,7 @@ async function init() {
   sakura.classList.add("visible");
 
   initMobilePreviewScroll();
+  initMobileProjectSelection();
 }
 
 document.addEventListener("DOMContentLoaded", init);

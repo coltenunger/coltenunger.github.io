@@ -218,7 +218,15 @@ button {
 .project-link {
   display: flex;
   flex-direction: column;
+  opacity: 1;
   transition: var(--opacity-slow);
+  /* Force its own compositing layer. Without this, WebKit (iOS Safari
+     and iOS Chrome, both WebKit under the hood) can flatten/skip the
+     opacity transition on elements inside a mix-blend-mode + fixed
+     container when a sibling area is actively scrolling. */
+  will-change: opacity;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .project-link.dimmed {
@@ -409,12 +417,16 @@ button {
   }
 }
 
-/* SMALLER DESKTOP */
+/* DESKTOP SIZING ADJUSTMENTS */
 @media (max-width: 1320px) {
 }
 
-/* TABLET */
+/* TABLET / TOUCH */
 @media (max-width: 1024px) {
+  /* body {
+    overflow: hidden;
+  } */
+
   .nav-toggle::before,
   .nav-toggle::after {
     display: none;
@@ -437,13 +449,26 @@ button {
     z-index: var(--z-content);
   }
 
+  #preview-container img {
+    position: static;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    transform: none;
+
+    opacity: 1;
+  }
+
   .project-preview {
     box-sizing: border-box;
 
     width: 100%;
     min-height: 100vh;
 
-    padding: 64px 16px 0 16px;
+    padding: 4rem 1rem 0 1rem;
 
     display: flex;
     justify-content: center;
@@ -459,17 +484,47 @@ button {
     pointer-events: auto;
   }
 
-  #preview-container img {
-    position: static;
+  .project-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
 
-    display: block;
+    padding: 0 1rem 1rem 1rem;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    color: #fff;
+    mix-blend-mode: difference;
+
+    z-index: var(--z-ui);
+
+    touch-action: none;
+  }
+
+  .project-link {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
 
     width: 100%;
-    height: auto;
 
-    transform: none;
+    text-decoration: none;
+    color: inherit;
+  }
 
-    opacity: 1;
+  .project-name {
+    text-align: left;
+  }
+
+  .project-category {
+    text-align: left;
+  }
+
+  .project-year {
+    text-align: right;
   }
 }
 
