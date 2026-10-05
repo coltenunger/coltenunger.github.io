@@ -392,17 +392,10 @@ button {
 .detail {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  min-width: 0;
 }
 
-.description {
-  max-width: 9rem;
-}
-
-.detail:has(.description) {
-  flex-shrink: 1; /* description column compresses first */
-  min-width: 0;
+.detail span {
+  white-space: pre-line;
 }
 
 .credit-link {
@@ -411,6 +404,10 @@ button {
 
 .credit-link:hover {
   opacity: var(--dimmed);
+}
+
+.description {
+  width: 12rem;
 }
 
 /* MOBILE [LANDSCAPE] ROTATE OVERLAY */

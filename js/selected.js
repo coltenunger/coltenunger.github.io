@@ -48,9 +48,7 @@ async function loadProject() {
 
   // apply custom description width if specified in JSON
   if (project.descWidth) {
-    // Old code:
-    // details.querySelector(".description").style.width = project.descWidth;
-    details.querySelector(".description").style.maxWidth = project.descWidth;
+    details.querySelector(".description").style.width = project.descWidth;
   }
 
   // slideshow navigation and cursor label
