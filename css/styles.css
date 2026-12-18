@@ -201,6 +201,15 @@ button {
   opacity: 1;
 }
 
+.sakura-svg {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%); /* vertically center */
+  width: 65vw;
+  height: auto;
+}
+
 .project-footer {
   display: flex;
   justify-content: space-between;
@@ -285,6 +294,38 @@ button {
   width: 37vw;
   height: auto;
 }
+
+.flower-svg path {
+  stroke: #000;
+  stroke-width: 0.1px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: miter;
+}
+
+/* */
+.sparkle {
+  animation: twinkle var(--dur) ease-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes twinkle {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  } /* quick fade in */
+  70% {
+    opacity: 1;
+  } /* short hold */
+  76% {
+    opacity: 0;
+  } /* quick fade out */
+  100% {
+    opacity: 0;
+  }
+}
+/*  */
 
 .info-wrapper {
   display: flex;
