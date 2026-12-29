@@ -14,8 +14,8 @@ function initSparkle() {
     dots.set(key, (dots.get(key) || "") + s);
   }
 
-  const GROUPS = 80; // more groups = more random-looking
-  const SPARKLE = 0.2; // fraction of dots that twinkle
+  const GROUPS = 100; // more groups = more random-looking
+  const SPARKLE = 0.4; // fraction of dots that twinkle
   const stat = [];
   const groups = Array.from({ length: GROUPS }, () => []);
 
